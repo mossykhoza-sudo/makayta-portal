@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Makayta Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .contact-layout { display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start; }
+    .c-item { display:flex;align-items:flex-start;gap:1rem;background:var(--white);border:1px solid var(--border);padding:1.2rem 1.4rem;border-radius:var(--r);margin-bottom:.8rem;box-shadow:var(--shadow-sm);transition:border-color .25s; }
+    .c-item:hover { border-color:var(--border-warm); }
+    .c-icon { width:42px;height:42px;border-radius:50%;background:rgba(198,90,30,.1);display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:1.1rem;flex-shrink:0; }
+    .c-lbl { font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:.2rem;font-weight:600; }
+    .c-val { font-size:.9rem;font-weight:500;color:var(--maroon-dark); }
+    .c-sub { font-size:.74rem;color:var(--text-muted);margin-top:.1rem; }
+    .wa-btn { display:flex;align-items:center;gap:.8rem;background:#25D366;color:#fff;padding:.9rem 1.8rem;border-radius:var(--r);font-size:.82rem;font-weight:600;text-decoration:none;transition:background .25s,transform .22s;margin-top:1.2rem; }
+    .wa-btn:hover { background:#1ebe5d;transform:translateY(-2px); }
+    .map-wrap { height:340px;border-radius:var(--r);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-sm); }
+    .map-placeholder { width:100%;height:100%;background:linear-gradient(135deg,var(--cream) 0%,var(--beige) 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;color:var(--text-muted);font-size:.8rem;text-align:center; }
+    .map-placeholder span { font-size:3rem;opacity:.5; }
+    .form-success { display:none;text-align:center;padding:2.5rem;background:rgba(45,138,78,.07);border:1px solid rgba(45,138,78,.2);border-radius:var(--r); }
+    .social-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem; }
+    .soc-card { background:var(--white);border:1px solid var(--border);padding:1.5rem;text-align:center;border-radius:var(--r);box-shadow:var(--shadow-sm);transition:border-color .25s,transform .3s;text-decoration:none; }
+    .soc-card:hover { border-color:var(--border-warm);transform:translateY(-4px); }
+    .soc-ic { font-size:1.8rem;margin-bottom:.6rem; }
+    .soc-nm { font-size:.82rem;font-weight:600;color:var(--maroon-dark);margin-bottom:.15rem; }
+    .soc-hn { font-size:.72rem;color:var(--orange); }
+    @media(max-width:960px) { .contact-layout{grid-template-columns:1fr;gap:2rem;} .social-grid{grid-template-columns:1fr 1fr;} }
+  </style>
+</head>
+<body>
+
+<div id="page-loader"><img src="images/logo.png" alt="Makayta"/><div class="loader-bar"></div></div>
+
+<header class="dark-nav">
+  <div class="container navbar">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Makayta" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="brand-fallback" style="display:none;"><div class="brand-icon">M</div><div class="brand-text">Makayta<span>Consulting</span></div></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="portal.html" class="portal-link">Client Portal</a>
+      <a href="contact.html" class="nav-cta">Book a Call</a>
+    </nav>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+  <a href="contact.html">Contact</a><a href="portal.html">Client Portal</a>
+  <a href="contact.html" class="btn btn-orange">Book a Call</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('images/hero2.jpg')"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div class="page-hero-content reveal">
+      <div class="breadcrumb"><a href="index.html">Home</a> › <span>Contact</span></div>
+      <div class="eyebrow" style="color:rgba(230,211,195,.8);">Get in Touch</div>
+      <h1>We'd Love to <em>Hear From You</em></h1>
+      <p>Whether you're a startup, a growing business, or an individual — reach out and our team will respond within one business day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT MAIN -->
+<section class="section white">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="reveal">
+        <div class="eyebrow">Contact Details</div>
+        <h2>Let's Start a <span class="text-orange">Conversation</span></h2>
+        <div class="section-divider"></div>
+        <p style="margin-bottom:1.8rem;">Our team is here to help. Reach out via phone, email, or WhatsApp and one of our experts will respond promptly.</p>
+
+        <a href="tel:+27000000000" class="c-item" style="text-decoration:none;">
+          <div class="c-icon">📞</div>
+          <div><div class="c-lbl">Phone</div><div class="c-val">+27 (0) 00 000 0000</div><div class="c-sub">Click to call directly</div></div>
+        </a>
+        <a href="mailto:info@makaytaconsulting.co.za" class="c-item" style="text-decoration:none;">
+          <div class="c-icon">✉️</div>
+          <div><div class="c-lbl">Email</div><div class="c-val">info@makaytaconsulting.co.za</div><div class="c-sub">We respond within 1 business day</div></div>
+        </a>
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div><div class="c-lbl">Location</div><div class="c-val">Johannesburg, South Africa</div><div class="c-sub">In-person & virtual consultations available</div></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">🕐</div>
+          <div>
+            <div class="c-lbl">Office Hours</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.3rem;margin-top:.3rem;">
+              <div style="font-size:.78rem;color:var(--text-muted);">Mon – Fri</div><div style="font-size:.78rem;font-weight:600;color:var(--maroon-dark);">08:00 – 17:00</div>
+              <div style="font-size:.78rem;color:var(--text-muted);">Saturday</div><div style="font-size:.78rem;font-weight:600;color:var(--maroon-dark);">09:00 – 13:00</div>
+              <div style="font-size:.78rem;color:var(--text-muted);">Sunday</div><div style="font-size:.78rem;color:var(--text-muted);">Closed</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/27000000000" target="_blank" class="wa-btn">
+          <span style="font-size:1.2rem;">💬</span>
+          Chat on WhatsApp — Quick Enquiries
+        </a>
+
+        <!-- MAP -->
+        <div class="map-wrap" style="margin-top:2rem;">
+          <!-- Replace with real Google Maps iframe:
+          <iframe src="https://maps.google.com/maps?q=Johannesburg&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"></iframe>
+          -->
+          <div class="map-placeholder">
+            <span>🗺️</span>
+            <strong style="font-size:.88rem;color:var(--maroon-dark);">Google Maps — Johannesburg</strong>
+            <p style="font-size:.75rem;">Replace this with your Google Maps embed</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="reveal delay-1">
+        <div class="form-wrap">
+          <div style="margin-bottom:1.5rem;">
+            <h3 style="margin-bottom:.3rem;">Send Us a Message</h3>
+            <p>Fill in your details and we'll get back to you within 24 hours.</p>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div style="font-size:2.5rem;margin-bottom:.8rem;">✅</div>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. One of our team members will be in touch within one business day.</p>
+          </div>
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="f-group"><label>First Name *</label><input type="text" placeholder="e.g. Thabo" required/></div>
+              <div class="f-group"><label>Last Name *</label><input type="text" placeholder="e.g. Molefe" required/></div>
+            </div>
+            <div class="form-row">
+              <div class="f-group"><label>Email *</label><input type="email" placeholder="you@example.com" required/></div>
+              <div class="f-group"><label>Phone</label><input type="tel" placeholder="+27 00 000 0000"/></div>
+            </div>
+            <div class="f-group"><label>Business Name</label><input type="text" placeholder="Your company (optional)"/></div>
+            <div class="f-group">
+              <label>Service of Interest *</label>
+              <select required>
+                <option value="">Select a service...</option>
+                <option>Accounting & Bookkeeping</option>
+                <option>Payroll Management</option>
+                <option>Tax Returns (Individual)</option>
+                <option>Tax Returns (Corporate)</option>
+                <option>VAT / PAYE / SARS Compliance</option>
+                <option>Financial Statements</option>
+                <option>Company Registration</option>
+                <option>Business Advisory</option>
+                <option>Business Coaching</option>
+                <option>Other / General Enquiry</option>
+              </select>
+            </div>
+            <div class="f-group"><label>How Can We Help? *</label><textarea placeholder="Tell us about your business and what you need..." required></textarea></div>
+            <div class="form-check">
+              <input type="checkbox" id="popia" required/>
+              <label for="popia">I consent to Makayta Consulting processing my personal information in accordance with the <a href="#">POPIA Privacy Policy</a> and <a href="#">Terms of Service</a>.</label>
+            </div>
+            <button type="submit" class="btn btn-orange" style="width:100%;justify-content:center;">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="section cream">
+  <div class="container">
+    <div class="sh-center reveal">
+      <div class="eyebrow center">Connect With Us</div>
+      <h2>Follow Us on <span class="text-orange">Social Media</span></h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div class="social-grid">
+      <a href="#" class="soc-card reveal"><div class="soc-ic">💼</div><div class="soc-nm">LinkedIn</div><div class="soc-hn">@MakaytaConsulting</div></a>
+      <a href="#" class="soc-card reveal delay-1"><div class="soc-ic">📘</div><div class="soc-nm">Facebook</div><div class="soc-hn">@MakaytaConsulting</div></a>
+      <a href="#" class="soc-card reveal delay-2"><div class="soc-ic">📷</div><div class="soc-nm">Instagram</div><div class="soc-hn">@makayta_consulting</div></a>
+      <a href="https://wa.me/27000000000" class="soc-card reveal delay-3"><div class="soc-ic">💬</div><div class="soc-nm">WhatsApp</div><div class="soc-hn">Quick enquiries</div></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner reveal">
+  <h2>Ready to Get <em style="font-style:italic;color:var(--beige);">Started?</em></h2>
+  <p>Book a free consultation — no obligations, just honest advice about your business finances.</p>
+  <div class="cta-btns"><a href="contact.html" class="btn btn-orange">Book a Free Call</a><a href="services.html" class="btn btn-white">View Services</a></div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a href="index.html" class="brand"><img src="images/logo.png" style="height:42px;filter:brightness(0) invert(1);" onerror="this.style.display='none'"/></a><p class="footer-brand-desc">Expert accounting, tax, and advisory for South African businesses.</p><div class="footer-socials"><a href="#" class="soc">in</a><a href="#" class="soc">f</a><a href="#" class="soc">📷</a><a href="https://wa.me/27000000000" class="soc">💬</a></div></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Accounting</a></li><li><a href="services.html">Tax Returns</a></li><li><a href="services.html">Payroll</a></li><li><a href="services.html">SARS Compliance</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="portal.html">Client Portal</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">POPIA Compliance</a></li><li><a href="#">Terms & Conditions</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Makayta Consulting. All rights reserved.</span><span>🇿🇦 <a href="#">POPIA Compliant</a></span></div>
+  </div>
+</footer>
+<a href="https://wa.me/27000000000" target="_blank" class="wa-float">💬</a>
+<button id="backToTop">↑</button>
+<script src="js/app.js"></script>
+</body>
+</html>

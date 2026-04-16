@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services | Makayta Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: var(--border); border: 1.5px solid var(--border); }
+    .svc-block { background: var(--white); padding: 2.8rem 2.4rem; position: relative; overflow: hidden; transition: background .3s; }
+    .svc-block::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--orange); transform:scaleY(0); transform-origin:top; transition:transform .35s; }
+    .svc-block:hover { background: var(--offwhite); }
+    .svc-block:hover::before { transform:scaleY(1); }
+    .svc-head { display:flex; align-items:flex-start; gap:1.2rem; margin-bottom:1.3rem; }
+    .svc-ic { width:54px;height:54px;border-radius:10px;background:rgba(198,90,30,.1);border:1px solid rgba(198,90,30,.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0; }
+    .svc-ttl { font-family:var(--font-display);font-size:1.35rem;font-weight:600;color:var(--maroon-dark);line-height:1.2; }
+    .svc-tag { font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-top:.25rem;font-weight:600; }
+    .svc-txt { font-size:.84rem;color:var(--text-muted);line-height:1.75;margin-bottom:1.2rem; }
+    .svc-footer { display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--border); }
+    .svc-price { font-size:.84rem;color:var(--text-muted); }
+    .svc-price strong { color:var(--maroon-dark);font-size:1rem; }
+    .plan-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem; }
+    .plan-card { background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:2.5rem 2rem;position:relative;transition:border-color .3s,transform .3s;box-shadow:var(--shadow-sm); }
+    .plan-card.featured { border-color:var(--orange);border-width:2px;transform:scale(1.03); }
+    .plan-card.featured::before { content:'Most Popular';position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--orange);color:var(--white);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:.3rem 1rem;border-radius:0 0 4px 4px; }
+    .plan-card:hover:not(.featured) { border-color:var(--border-warm);transform:translateY(-4px); }
+    .plan-name { font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:.5rem;font-weight:600; }
+    .plan-price { font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--maroon-dark);line-height:1;margin-bottom:.25rem; }
+    .plan-price span { font-family:var(--font-body);font-size:.85rem;font-weight:400;color:var(--text-muted); }
+    .plan-desc { font-size:.8rem;color:var(--text-muted);margin-bottom:1.4rem;line-height:1.55; }
+    .plan-div { height:1px;background:var(--border);margin-bottom:1.4rem; }
+    .plan-features { list-style:none;display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem; }
+    .plan-features li { display:flex;gap:.6rem;font-size:.8rem;color:var(--text-muted);align-items:flex-start; }
+    .plan-features li::before { content:'✓';color:var(--orange);font-weight:700;flex-shrink:0; }
+    .plan-features li.no { color:rgba(0,0,0,.2); }
+    .plan-features li.no::before { content:'×';color:rgba(0,0,0,.15); }
+    @media(max-width:960px) { .svc-grid{grid-template-columns:1fr;} .plan-grid{grid-template-columns:1fr;} .plan-card.featured{transform:none;} }
+  </style>
+</head>
+<body>
+
+<div id="page-loader"><img src="images/logo.png" alt="Makayta"/><div class="loader-bar"></div></div>
+
+<header class="dark-nav">
+  <div class="container navbar">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="Makayta" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+      <div class="brand-fallback" style="display:none;"><div class="brand-icon">M</div><div class="brand-text">Makayta<span>Consulting</span></div></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a><a href="about.html">About</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="portal.html" class="portal-link">Client Portal</a>
+      <a href="contact.html" class="nav-cta">Book a Call</a>
+    </nav>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+  <a href="contact.html">Contact</a><a href="portal.html">Client Portal</a>
+  <a href="contact.html" class="btn btn-orange">Book a Call</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('images/services-hero.jpg')"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div class="page-hero-content reveal">
+      <div class="breadcrumb"><a href="index.html">Home</a> › <span>Services</span></div>
+      <div class="eyebrow" style="color:rgba(230,211,195,.8);">What We Offer</div>
+      <h1>Expert <em>Financial Services</em><br>for Every Business</h1>
+      <p>Comprehensive financial support tailored to South African SMEs — from bookkeeping to business strategy.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+        <a href="contact.html" class="btn btn-orange">Request a Quote</a>
+        <a href="#pricing" class="btn btn-white">View Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL SERVICES -->
+<section class="section white">
+  <div class="container">
+    <div class="sh-center reveal">
+      <div class="eyebrow center">Our Services</div>
+      <h2>Everything Your Business <span class="text-orange">Needs</span></h2>
+      <div class="section-divider center"></div>
+      <p>Each service is delivered by qualified professionals, tailored to your specific situation and business stage.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-block reveal">
+        <div class="svc-head"><div class="svc-ic">📒</div><div><div class="svc-ttl">Accounting & Bookkeeping</div><div class="svc-tag">Monthly · Quarterly · Annual</div></div></div>
+        <p class="svc-txt">Accurate, up-to-date books are the foundation of every healthy business. We handle your day-to-day accounting so you always know where you stand financially.</p>
+        <ul class="check-list">
+          <li>Monthly management accounts</li>
+          <li>Bank reconciliations & accounts payable</li>
+          <li>Financial statements preparation</li>
+          <li>Xero / QuickBooks setup & support</li>
+        </ul>
+        <div class="svc-footer"><div class="svc-price">From <strong>R1,500/month</strong></div><a href="contact.html" class="btn" style="padding:.55rem 1.3rem;font-size:.75rem;">Get a Quote</a></div>
+      </div>
+      <div class="svc-block reveal delay-1">
+        <div class="svc-head"><div class="svc-ic">💼</div><div><div class="svc-ttl">Payroll Management</div><div class="svc-tag">Monthly Processing</div></div></div>
+        <p class="svc-txt">We take the complexity out of payroll — ensuring your employees are paid correctly, on time, and that every statutory submission is made accurately.</p>
+        <ul class="check-list">
+          <li>Monthly payroll & payslip generation</li>
+          <li>EMP201 & EMP501 returns</li>
+          <li>IRP5 reconciliations</li>
+          <li>UIF & SDL submissions</li>
+        </ul>
+        <div class="svc-footer"><div class="svc-price">From <strong>R800/month</strong></div><a href="contact.html" class="btn" style="padding:.55rem 1.3rem;font-size:.75rem;">Get a Quote</a></div>
+      </div>
+      <div class="svc-block reveal">
+        <div class="svc-head"><div class="svc-ic">📋</div><div><div class="svc-ttl">Tax Returns</div><div class="svc-tag">Individual & Corporate</div></div></div>
+        <p class="svc-txt">Individual and corporate tax returns prepared accurately — maximising your deductions and minimising your liability.</p>
+        <ul class="check-list">
+          <li>Income tax returns (ITR12 & ITR14)</li>
+          <li>Provisional tax (IRP6)</li>
+          <li>Tax clearance certificates</li>
+          <li>Capital gains tax advice</li>
+        </ul>
+        <div class="svc-footer"><div class="svc-price">From <strong>R750/return</strong></div><a href="contact.html" class="btn" style="padding:.55rem 1.3rem;font-size:.75rem;">Get a Quote</a></div>
+      </div>
+      <div class="svc-block reveal delay-1">
+        <div class="svc-head"><div class="svc-ic">🏛️</div><div><div class="svc-ttl">VAT, PAYE & SARS Compliance</div><div class="svc-tag">Ongoing Compliance</div></div></div>
+        <p class="svc-txt">Stay on the right side of SARS. We manage all your statutory registrations, returns, and submissions — keeping you compliant and penalty-free.</p>
+        <ul class="check-list">
+          <li>VAT registration & returns (VAT201)</li>
+          <li>PAYE registration & submissions</li>
+          <li>SARS correspondence & dispute handling</li>
+          <li>Penalty objections & appeals</li>
+        </ul>
+        <div class="svc-footer"><div class="svc-price">From <strong>R1,200/month</strong></div><a href="contact.html" class="btn" style="padding:.55rem 1.3rem;font-size:.75rem;">Get a Quote</a></div>
+      </div>
+      <div class="svc-block reveal">
+        <div class="svc-head"><div class="svc-ic">📊</div><div><div class="svc-ttl">Financial Statements & Audits</div><div class="svc-tag">Annual & Interim</div></div></div>
+        <p class="svc-txt">Professionally prepared financial statements that meet regulatory requirements and give you a clear picture of your financial health.</p>
+        <ul class="check-list">
+          <li>Annual financial statements</li>
+          <li>Independent reviews (IFRS for SMEs)</li>
+          <li>Audit support & preparation</li>
+          <li>Balance sheet & income statement</li>
+        </ul>
+        <div class="svc-footer"><div class="svc-price">From <strong>R4,500/year</strong></div><a href="contact.html" class="btn" style="padding:.55rem 1.3rem;font-size:.75rem;">Get a Quote</a></div>
+      </div>
+      <div class="svc-block reveal delay-1">
+        <div class="svc-head"><div class="svc-ic">🏢</div><div><div class="svc-ttl">Company Registrations & CIPC</div><div class="svc-tag">Registrations · Amendments</div></div></div>
+        <p class="svc-txt">Starting or restructuring a business? We handle every aspect of company registration and secretarial compliance with CIPC.</p>
+        <ul class="check-list">
+          <li>CIPC company registration (PTY Ltd, CC, NPC)</li>
+          <li>Director changes & amendments</li>
+          <li>Annual return submissions</li>
+          <li>BEE affidavits & certificates</li>
+        </ul>
+        <div class="svc-footer"><div class="svc-price">From <strong>R1,200 once-off</strong></div><a href="contact.html" class="btn" style="padding:.55rem 1.3rem;font-size:.75rem;">Get a Quote</a></div>
+      </div>
+      <div class="svc-block reveal">
+        <div class="svc-head"><div class="svc-ic">🎯</div><div><div class="svc-ttl">Business Advisory & Strategy</div><div class="svc-tag">Advisory · Planning</div></div></div>
+        <p class="svc-txt">Beyond the numbers — we partner with you to develop financial strategies that drive growth, improve cash flow, and position your business for success.</p>
+        <ul class="check-list">
+          <li>Cash flow forecasting & planning</li>
+          <li>Business plan development</li>
+          <li>Strategic growth planning</li>
+          <li>Funding readiness assessment</li>
+        </ul>
+        <div class="svc-footer"><div class="svc-price">From <strong>R2,500/session</strong></div><a href="contact.html" class="btn" style="padding:.55rem 1.3rem;font-size:.75rem;">Book a Session</a></div>
+      </div>
+      <div class="svc-block reveal delay-1">
+        <div class="svc-head"><div class="svc-ic">🤝</div><div><div class="svc-ttl">Business Coaching & Mentorship</div><div class="svc-tag">1-on-1 · Group Sessions</div></div></div>
+        <p class="svc-txt">Building financial literacy for entrepreneurs — empowering you to understand your numbers, make better decisions, and build a business that thrives.</p>
+        <ul class="check-list">
+          <li>Financial literacy coaching</li>
+          <li>One-on-one mentorship sessions</li>
+          <li>Pricing & profitability coaching</li>
+          <li>Accountability & goal-setting</li>
+        </ul>
+        <div class="svc-footer"><div class="svc-price">From <strong>R1,800/session</strong></div><a href="contact.html" class="btn" style="padding:.55rem 1.3rem;font-size:.75rem;">Book a Coach</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section cream" id="pricing">
+  <div class="container">
+    <div class="sh-center reveal">
+      <div class="eyebrow center">Transparent Pricing</div>
+      <h2>Simple, <span class="text-orange">Honest</span> Packages</h2>
+      <div class="section-divider center"></div>
+      <p>No hidden fees, no surprises. Choose a package or contact us for a custom quote.</p>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-card reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">R2,500<span>/month</span></div>
+        <div class="plan-desc">Perfect for sole traders and micro businesses.</div>
+        <div class="plan-div"></div>
+        <ul class="plan-features">
+          <li>Monthly bookkeeping (50 transactions)</li>
+          <li>Annual tax return (1 director)</li>
+          <li>VAT return submission</li>
+          <li>Email & WhatsApp support</li>
+          <li>Client portal access</li>
+          <li class="no">Payroll management</li>
+          <li class="no">Business advisory</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+      <div class="plan-card featured reveal delay-1">
+        <div class="plan-name">Business</div>
+        <div class="plan-price">R5,500<span>/month</span></div>
+        <div class="plan-desc">Ideal for growing SMEs needing comprehensive support.</div>
+        <div class="plan-div"></div>
+        <ul class="plan-features">
+          <li>Monthly bookkeeping (200 transactions)</li>
+          <li>Annual financial statements</li>
+          <li>VAT & PAYE submissions</li>
+          <li>Payroll (up to 5 employees)</li>
+          <li>Tax returns (company + 2 directors)</li>
+          <li>Priority support</li>
+          <li>Quarterly advisory session</li>
+        </ul>
+        <a href="contact.html" class="btn btn-orange" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+      <div class="plan-card reveal delay-2">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">Custom<span> pricing</span></div>
+        <div class="plan-desc">For established businesses needing full-service management.</div>
+        <div class="plan-div"></div>
+        <ul class="plan-features">
+          <li>Unlimited bookkeeping</li>
+          <li>Full financial statements & audit</li>
+          <li>All statutory submissions</li>
+          <li>Unlimited payroll employees</li>
+          <li>All tax returns & compliance</li>
+          <li>Dedicated account manager</li>
+          <li>Monthly advisory sessions</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center;">Talk to Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section white">
+  <div class="container">
+    <div class="sh-center reveal">
+      <div class="eyebrow center">FAQs</div>
+      <h2>Common <span class="text-orange">Questions</span></h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div style="max-width:780px;margin:0 auto;">
+      <div class="faq-item"><div class="faq-q">How quickly can you get started?<span class="faq-icon">+</span></div><div class="faq-a">Once you've signed your engagement letter and granted access, we typically onboard within 3–5 business days. For urgent matters, we can often start same-day.</div></div>
+      <div class="faq-item"><div class="faq-q">Do you work with businesses outside Johannesburg?<span class="faq-icon">+</span></div><div class="faq-a">Absolutely. We work with clients across South Africa — all services are available remotely via our secure client portal, Zoom, and WhatsApp.</div></div>
+      <div class="faq-item"><div class="faq-q">What accounting software do you use?<span class="faq-icon">+</span></div><div class="faq-a">We're proficient in Xero, QuickBooks, Sage, and others. We'll work with your existing system or recommend the best option for your business.</div></div>
+      <div class="faq-item"><div class="faq-q">Are your fees tax-deductible?<span class="faq-icon">+</span></div><div class="faq-a">Yes — accounting and advisory fees are generally tax-deductible as a business expense in South Africa. We ensure these are correctly captured.</div></div>
+      <div class="faq-item"><div class="faq-q">What happens if I have a SARS dispute or audit?<span class="faq-icon">+</span></div><div class="faq-a">We handle SARS correspondence, objections, and appeals on your behalf. Our team is experienced in dispute resolution and will represent your interests professionally.</div></div>
+      <div class="faq-item"><div class="faq-q">Can I switch from another accountant?<span class="faq-icon">+</span></div><div class="faq-a">Yes — we make the transition seamless. We'll handle the transfer of information from your previous accountant and do a full compliance review before we begin.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner reveal">
+  <h2>Not Sure Which Service You <em style="font-style:italic;color:var(--beige);">Need?</em></h2>
+  <p>Book a free 30-minute consultation and we'll recommend exactly what your business needs.</p>
+  <div class="cta-btns"><a href="contact.html" class="btn btn-orange">Talk to an Expert</a><a href="contact.html" class="btn btn-white">Request a Quote</a></div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a href="index.html" class="brand"><img src="images/logo.png" style="height:42px;filter:brightness(0) invert(1);" onerror="this.style.display='none'"/></a><p class="footer-brand-desc">Expert accounting, tax, and advisory services for South African businesses.</p><div class="footer-socials"><a href="#" class="soc">in</a><a href="#" class="soc">f</a><a href="#" class="soc">📷</a><a href="https://wa.me/27000000000" class="soc">💬</a></div></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Accounting</a></li><li><a href="services.html">Tax Returns</a></li><li><a href="services.html">Payroll</a></li><li><a href="services.html">SARS Compliance</a></li><li><a href="services.html">Company Registration</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="portal.html">Client Portal</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">POPIA Compliance</a></li><li><a href="#">Terms & Conditions</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Makayta Consulting. All rights reserved.</span><span>🇿🇦 Proudly South African · <a href="#">POPIA Compliant</a></span></div>
+  </div>
+</footer>
+<a href="https://wa.me/27000000000" target="_blank" class="wa-float">💬</a>
+<button id="backToTop">↑</button>
+<script src="js/app.js"></script>
+</body>
+</html>
